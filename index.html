@@ -1,71 +1,61 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>نظام إدارة النتائج</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محلل درجات الطلاب</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+<link rel="stylesheet" href="style.css" onerror="this.onerror=null;this.href='style.css'">
 </head>
 <body>
-  <div class="container py-4">
-    <h1 class="text-center mb-4">نظام إدارة النتائج</h1>
-
-    <div class="row g-4">
-      <div class="col-lg-5">
-        <div class="card shadow-sm">
-          <div class="card-header">بيانات الطالب</div>
-          <div class="card-body">
-            <div class="mb-3">
-              <label for="studentName" class="form-label">اسم الطالب</label>
-              <input type="text" id="studentName" class="form-control" placeholder="أدخل اسم الطالب">
-            </div>
-            <div class="mb-3">
-              <label for="grade1" class="form-label">درجة المادة الأولى</label>
-              <input type="number" id="grade1" class="form-control">
-            </div>
-            <div class="mb-3">
-              <label for="grade2" class="form-label">درجة المادة الثانية</label>
-              <input type="number" id="grade2" class="form-control" >
-            </div>
-            <div class="mb-3">
-              <label for="grade3" class="form-label">درجة المادة الثالثة</label>
-              <input type="number" id="grade3" class="form-control">
-            </div>
-            <div class="mb-3">
-              <label for="grade4" class="form-label">درجة المادة الرابعة</label>
-              <input type="number" id="grade4" class="form-control">
-            </div>
-            <div class="mb-3">
-              <label for="attendance" class="form-label">نسبة الحضور %</label>
-              <input type="number" id="attendance" class="form-control">
-            </div>
-            <div class="d-grid gap-2 d-sm-flex">
-              <button id="addBtn" class="btn btn-primary flex-fill">إضافة طالب</button>
-              <button id="mercyBtn" class="btn btn-warning flex-fill">تفعيل لجنة الرأفة</button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-lg-7">
-        <div id="errorBox" class="text-danger fw-bold mb-3"></div>
-
-        <div class="card shadow-sm mb-4">
-          <div class="card-header">قائمة الطلاب</div>
-          <div class="card-body" id="studentsBox">
-          </div>
-        </div>
-
-        <div class="card shadow-sm">
-          <div class="card-header">التقرير النهائي للجنة الرأفة</div>
-          <div class="card-body" id="reportBox">
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script src="main.js"></script>
-  <h4 class="text-center mb-4">  ALI ESMAIL TAWFIIK </h4>
+<div class="container py-4">
+<h1 class="mb-4">محلل درجات الطلاب</h1>
+<div class="card mb-4">
+<div class="card-header">إدخال بيانات الطالب</div>
+<div class="card-body">
+<form id="studentForm" class="row g-3" novalidate>
+<div class="col-12 col-md-4">
+<label for="studentName" class="form-label">اسم الطالب</label>
+<input type="text" id="studentName" class="form-control" autocomplete="off">
+</div>
+<div class="col-12 col-md-3">
+<label for="studentId" class="form-label">رقم الطالب (ID)</label>
+<input type="text" id="studentId" class="form-control" autocomplete="off">
+</div>
+<div class="col-12 col-md-3">
+<label for="studentAvg" class="form-label">متوسط الدرجات (Average)</label>
+<input type="number" id="studentAvg" class="form-control" step="any" min="0" max="100">
+</div>
+<div class="col-12 col-md-2 d-flex align-items-end">
+<button type="submit" class="btn btn-primary w-100">إضافة</button>
+</div>
+<div class="col-12"><div id="errorBox"></div></div>
+</form>
+</div>
+</div>
+<div class="card mb-4">
+<div class="card-header">قائمة الطلاب</div>
+<div class="card-body">
+<div class="table-responsive">
+<table class="table table-bordered align-middle">
+<thead><tr><th>اسم الطالب</th><th>رقم الطالب</th><th>متوسط الدرجات</th></tr></thead>
+<tbody id="allBody"></tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<script>
+(function () {
+  var s = document.createElement("script");
+  s.src = "main.js";
+  s.onerror = function () {
+    var f = document.createElement("script");
+    f.src = "main.js";
+    document.body.appendChild(f);
+  };
+  document.body.appendChild(s);
+})();
+</script>
 </body>
 </html>
